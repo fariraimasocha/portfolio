@@ -4,6 +4,25 @@ import matter from 'gray-matter'
 
 const rootDirectory = path.join(process.cwd(), 'content', 'projects')
 
+// Shown first, in this order, on the homepage and /projects. The rest follow by date.
+export const FEATURED_SLUGS = [
+    'a-linkgenie-website',
+    'c-fitmycv',
+    'b-payfari',
+    'gifdrop',
+    'invoicey',
+    'analytika',
+    'utashi',
+    'domainflex',
+    'f-10x',
+    'subit'
+]
+
+const rank = (slug: string) => {
+    const i = FEATURED_SLUGS.indexOf(slug)
+    return i < 0 ? FEATURED_SLUGS.length : i
+}
+
 export type Project = {
     metadata: ProjectMetadata
     content: string
@@ -15,6 +34,8 @@ export type ProjectMetadata = {
     image?: string
     author?: string
     publishedAt?: string
+    url?: string
+    repo?: string
     slug: string
 }
 
@@ -32,13 +53,11 @@ export async function getProjects(limit?: number): Promise<ProjectMetadata[]> {
 
     const projects = files
         .map(file => getProjectMetadata(file))
-        .sort((a, b) => {
-            if (new Date(a.publishedAt ?? '') < new Date(b.publishedAt ?? '')) {
-                return 1
-            } else {
-                return -1
-            }
-        })
+        .sort(
+            (a, b) =>
+                rank(a.slug) - rank(b.slug) ||
+                new Date(b.publishedAt ?? 0).getTime() - new Date(a.publishedAt ?? 0).getTime()
+        )
 
     if (limit) {
         return projects.slice(0, limit)

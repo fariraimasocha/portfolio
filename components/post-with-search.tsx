@@ -27,7 +27,7 @@ export default function PostsWithSearch({ posts }: { posts: PostMetadata[] }) {
       </label>
 
       {filtered.length > 0 ? (
-        <PostRows posts={filtered} />
+        <PostRows as='h2' posts={filtered} />
       ) : (
         <p className='mt-10 font-mono text-sm text-muted-foreground'>
           no matches for &ldquo;{query}&rdquo;.{' '}

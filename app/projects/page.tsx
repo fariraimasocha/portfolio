@@ -1,7 +1,13 @@
 import { ProjectRows, SectionTitle } from '@/components/rows'
 import { getProjects } from '@/lib/projects'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = { title: 'Projects' }
+export const metadata = pageMetadata({
+  title: 'Projects',
+  description:
+    'AI products, developer tools and web apps designed, built and shipped by software engineer Farirai Masocha.',
+  path: '/projects'
+})
 
 export default async function ProjectsPage() {
   const projects = await getProjects()
@@ -11,7 +17,7 @@ export default async function ProjectsPage() {
       <SectionTitle as='h1' index={`ls ./projects · ${projects.length}`}>
         Everything I&rsquo;ve shipped
       </SectionTitle>
-      <ProjectRows projects={projects} />
+      <ProjectRows as='h2' projects={projects} />
     </section>
   )
 }

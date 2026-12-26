@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import type { ProjectMetadata } from '@/lib/projects'
@@ -36,8 +37,8 @@ export function SectionTitle({
       <Tag
         className={
           Tag === 'h1'
-            ? 'mt-3 text-balance text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.03em]'
-            : 'mt-2 text-balance text-[clamp(1.5rem,1.1rem+1.9vw,2.25rem)] font-semibold leading-tight tracking-tight'
+            ? 'mt-3 text-balance text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.025em]'
+            : 'mt-2 text-balance text-[clamp(1.5rem,1.1rem+1.9vw,2.25rem)] font-medium leading-tight tracking-[-0.02em]'
         }
       >
         {children}
@@ -57,19 +58,45 @@ function Arrow({ char }: { char: string }) {
   )
 }
 
-export function ProjectRows({ projects }: { projects: ProjectMetadata[] }) {
+type RowHeading = { as?: 'h2' | 'h3' }
+
+// The screenshot stays on the right: home-trace.tsx runs its line down the left
+// edge and loops [data-project-title], so nothing may sit between the two.
+export function ProjectRows({
+  projects,
+  as: Heading = 'h3'
+}: { projects: ProjectMetadata[] } & RowHeading) {
   return (
     <ul className='hairline-end relative mt-10'>
       {projects.map(project => (
         <li key={project.slug} data-project-slug={project.slug} className='hairline'>
-          <Link href={`/projects/${project.slug}`} className={row}>
-            <span data-project-title className='justify-self-start text-[clamp(1.2rem,1rem+0.8vw,1.4rem)] font-semibold leading-8 tracking-tight'>
-              {project.title}
-            </span>
-            <span className='col-start-1 row-start-2 pb-1 text-base leading-snug text-muted-foreground sm:col-start-auto sm:row-start-auto'>
-              {project.summary}
-            </span>
-            <span className='col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto'>
+          <Link
+            href={`/projects/${project.slug}`}
+            className='group grid grid-cols-[1fr_auto] gap-x-6 px-1 py-6 transition-colors duration-150 hover:bg-accent/50 sm:grid-cols-[1fr_minmax(13rem,20rem)_auto] sm:gap-x-8 sm:py-8'
+          >
+            <div>
+              <Heading
+                data-project-title
+                className='w-fit text-[clamp(1.35rem,1.1rem+1vw,1.75rem)] font-medium leading-tight tracking-[-0.02em]'
+              >
+                {project.title}
+              </Heading>
+              <p className='mt-3 max-w-md text-pretty text-base leading-relaxed text-muted-foreground'>
+                {project.summary}
+              </p>
+            </div>
+            {project.image && (
+              <div className='relative col-span-2 row-start-2 mt-5 aspect-video overflow-hidden rounded-md border border-foreground/15 bg-card transition-colors duration-200 group-hover:border-[hsl(var(--ink-accent))] sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mt-0'>
+                <Image
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  fill
+                  sizes='(min-width: 640px) 320px, 92vw'
+                  className='object-cover object-top'
+                />
+              </div>
+            )}
+            <span className='col-start-2 row-start-1 sm:col-start-3'>
               <Arrow char='↗' />
             </span>
           </Link>
@@ -79,7 +106,10 @@ export function ProjectRows({ projects }: { projects: ProjectMetadata[] }) {
   )
 }
 
-export function PostRows({ posts }: { posts: PostMetadata[] }) {
+export function PostRows({
+  posts,
+  as: Heading = 'h3'
+}: { posts: PostMetadata[] } & RowHeading) {
   return (
     <ul className='hairline-end relative mt-10'>
       {posts.map(post => (
@@ -88,9 +118,9 @@ export function PostRows({ posts }: { posts: PostMetadata[] }) {
             <span className='font-mono text-xs uppercase tracking-wider text-muted-foreground tabular-nums sm:pt-1'>
               {post.publishedAt ? formatDate(post.publishedAt) : ''}
             </span>
-            <span className='col-start-1 row-start-2 text-lg font-medium leading-snug sm:col-start-auto sm:row-start-auto'>
+            <Heading className='col-start-1 row-start-2 text-lg font-medium leading-snug tracking-[-0.01em] sm:col-start-auto sm:row-start-auto'>
               {post.title}
-            </span>
+            </Heading>
             <span className='col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto'>
               <Arrow char='→' />
             </span>

@@ -18,6 +18,7 @@ export type PostMetadata = {
     image?: string
     author?: string
     publishedAt?: string
+    canonical?: string
     slug?: string
 }
 

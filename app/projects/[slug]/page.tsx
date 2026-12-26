@@ -2,6 +2,11 @@ import { notFound } from 'next/navigation'
 
 import Article from '@/components/article'
 import { getProjectBySlug, getProjects } from '@/lib/projects'
+import { pageMetadata } from '@/lib/seo'
+import { splitHeading } from '@/lib/utils'
+
+// Everything is prerendered, so an unknown slug is a 404, not a render attempt.
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   const projects = await getProjects()
@@ -9,8 +14,16 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const project = await getProjectBySlug((await params).slug)
-  return { title: project?.metadata.title, description: project?.metadata.summary }
+  const { slug } = await params
+  const project = await getProjectBySlug(slug)
+  if (!project) return {}
+
+  return pageMetadata({
+    title: splitHeading(project.content).heading ?? project.metadata.title ?? slug,
+    description: project.metadata.summary,
+    path: `/projects/${slug}`,
+    image: project.metadata.image
+  })
 }
 
 export default async function Project({ params }: { params: Promise<{ slug: string }> }) {

@@ -3,41 +3,67 @@ import Link from 'next/link'
 
 import MDXContent from '@/components/mdx-content'
 import { Label, pill } from '@/components/rows'
-import { formatDate } from '@/lib/utils'
+import { articleGraph, JsonLd } from '@/lib/seo'
+import { formatDate, splitHeading } from '@/lib/utils'
 
 // One layout for a single project and a single post.
 export default function Article({
   kind,
+  slug,
   title,
   summary,
   image,
   author,
   publishedAt,
+  url,
+  repo,
   content,
   next
 }: {
   kind: 'project' | 'post'
+  slug: string
   title?: string
   summary?: string
   image?: string
   author?: string
   publishedAt?: string
+  url?: string
+  repo?: string
   content: string
   next?: { href: string; title?: string }
 }) {
   return (
     <article className='mx-auto max-w-3xl px-[clamp(1.25rem,4vw,3rem)] pb-24 pt-28'>
+      <JsonLd
+        graph={articleGraph({ kind, slug, title: title ?? slug, summary, image, publishedAt, url, repo })}
+      />
       <header>
         <Label>{kind}</Label>
-        <h1 className='mt-3 text-balance text-[clamp(2.25rem,1.4rem+3vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]'>
+        <h1 className='mt-3 text-balance text-[clamp(2.25rem,1.4rem+3vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.025em]'>
           {title}
         </h1>
         {summary && (
           <p className='mt-5 max-w-2xl text-pretty text-xl text-muted-foreground'>{summary}</p>
         )}
         <p className='mt-6 font-mono text-xs uppercase tracking-wider text-muted-foreground tabular-nums'>
-          {[author, publishedAt && formatDate(publishedAt)].filter(Boolean).join(' / ')}
+          {author}
+          {author && publishedAt && ' / '}
+          {publishedAt && <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>}
         </p>
+        {(url || repo) && (
+          <div className='mt-8 flex flex-wrap gap-2'>
+            {url && (
+              <a href={url} target='_blank' rel='noopener' className={pill}>
+                Visit site <span aria-hidden='true'>↗</span>
+              </a>
+            )}
+            {repo && (
+              <a href={repo} target='_blank' rel='noopener' className={pill}>
+                Source <span aria-hidden='true'>↗</span>
+              </a>
+            )}
+          </div>
+        )}
       </header>
 
       {image && (
@@ -55,7 +81,7 @@ export default function Article({
 
       <div className='hairline mt-12' aria-hidden='true' />
       <div className='prose prose-lg mt-12 max-w-none'>
-        <MDXContent source={content} />
+        <MDXContent source={splitHeading(content).body} />
       </div>
 
       {/* No dead end: every page hands you somewhere to go next */}

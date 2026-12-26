@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import { JetBrains_Mono, Space_Grotesk, Winky_Sans } from 'next/font/google'
+import { JetBrains_Mono, Schibsted_Grotesk, Space_Grotesk } from 'next/font/google'
 
+import { SITE_URL } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 
 import './globals.css'
@@ -10,38 +11,11 @@ import ThemeToggle from '@/components/theme-toggle'
 import Cursor from '@/components/cursor'
 
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-sans' })
-const winkySans = Winky_Sans({ subsets: ['latin'], variable: '--font-heading' })
+const schibstedGrotesk = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-heading' })
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
 
-export const metadata: Metadata = {
-  title: {
-    default: 'farirai',
-    template: '%s | farirai'
-  },
-  description: 'A portfolio showcasing some of my work',
-  metadataBase: new URL('https://fariraimasocha.co.zw'),
-  openGraph: {
-    type: 'website',
-    url: 'https://fariraimasocha.co.zw/',
-    siteName: 'fariraimasocha',
-    title: 'fariraimasocha',
-    description: 'A portfolio showcasing some of my work',
-    images: [
-      {
-        url: 'https://fariraimasocha.co.zw/og-image.jpg?v=5',
-        width: 1200,
-        height: 630,
-        alt: 'fariraimasocha portfolio preview'
-      }
-    ]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'fariraimasocha',
-    description: 'A portfolio showcasing some of my work',
-    images: ['https://fariraimasocha.co.zw/og-image.jpg?v=5'],
-  }
-}
+// Titles, canonicals and share cards are set per route with pageMetadata().
+export const metadata: Metadata = { metadataBase: new URL(SITE_URL) }
 
 export default function RootLayout({
   children
@@ -62,7 +36,7 @@ export default function RootLayout({
         className={cn(
           'flex min-h-screen flex-col font-sans antialiased',
           spaceGrotesk.variable,
-          winkySans.variable,
+          schibstedGrotesk.variable,
           jetbrainsMono.variable
         )}
       >

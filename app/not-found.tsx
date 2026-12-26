@@ -2,6 +2,8 @@ import Link from 'next/link'
 
 import { pill, SectionTitle } from '@/components/rows'
 
+export const metadata = { title: 'Page not found | Farirai Masocha' }
+
 export default function NotFound() {
   return (
     <section className='mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-center px-[clamp(1.25rem,4vw,3rem)] py-28'>
