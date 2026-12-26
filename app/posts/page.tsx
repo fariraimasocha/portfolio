@@ -1,8 +1,14 @@
 import { getPosts } from '@/lib/posts'
 import PostsWithSearch from '@/components/post-with-search'
 import { SectionTitle } from '@/components/rows'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = { title: 'Writing' }
+export const metadata = pageMetadata({
+  title: 'Writing',
+  description:
+    'Build notes from Farirai Masocha on shipping AI products and developer tools: what broke, what worked and why.',
+  path: '/posts'
+})
 
 export default async function PostsPage() {
   const posts = await getPosts()

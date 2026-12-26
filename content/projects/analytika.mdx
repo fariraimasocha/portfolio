@@ -1,0 +1,47 @@
+---
+title: Analytika
+summary: Free, open-source web analytics with revenue attribution. See which post, search or AI answer brought the visitor who paid, with the data in your own Cloudflare account.
+image: /images/projects/analytika.png
+author: 'Farirai Masocha'
+publishedAt: '2026-11-14'
+url: https://analyitika.farirai.workers.dev/
+repo: https://github.com/fariraimasocha/analytika
+---
+
+# Analytika: Open-Source Web Analytics With Revenue Attribution
+
+[Analytika](https://analyitika.farirai.workers.dev/) shows where your visitors come from and which source made you money: the tweet, the Reddit thread, the Google search or the ChatGPT answer. It is self-hosted, MIT licensed, and built to run on Cloudflare's free plan.
+
+It also tracks the site you are reading now.
+
+## The Problem
+
+Most analytics stop at visitor counts. Knowing that a post brought 500 people is less useful than knowing whether any of them paid. Tools that answer that question are usually paid, closed source, and keep your data on their servers.
+
+## Key Features
+
+### Revenue Attribution
+
+Payments are tied to the visitor who made them and the source, campaign or post that brought them. It works with Stripe, Dodo Payments and Polar, or any other provider through an API.
+
+### AI Crawler Tracking
+
+See which AI assistants, search engines and training crawlers read your pages, and which pages AI reads without sending anybody back.
+
+### Visitor Journeys
+
+Follow a visitor from first click to payment, with goals, funnels, and a real-time globe of everyone on your sites right now.
+
+### One-Click DataFast Import
+
+Paste a DataFast API key and your history comes across in the background.
+
+### A Small Script
+
+The tracker is about 3.5 KB gzipped, uses first-party cookies only, and handles single-page apps automatically.
+
+## Stack
+
+Hono on Cloudflare Workers with D1, a React dashboard built with Vite and Tailwind, Recharts for the charts and MapLibre for the globe. Tests run on Vitest.
+
+Try the live demo at [analyitika.farirai.workers.dev](https://analyitika.farirai.workers.dev/). The code is at [github.com/fariraimasocha/analytika](https://github.com/fariraimasocha/analytika).

@@ -1,0 +1,46 @@
+---
+title: Invoicey
+summary: Type a sale the way you'd text it and get a branded PDF invoice or quotation, ready to send. AI drafting, any currency, and one payment instead of a subscription.
+image: /images/projects/invoicey.png
+author: 'Farirai Masocha'
+publishedAt: '2026-11-05'
+url: https://invoicey.xyz
+---
+
+# Invoicey: AI Invoice Generator That Turns a Sentence Into a PDF
+
+[Invoicey](https://invoicey.xyz) writes the invoice for you. Type "3 laptops at $650 for Tendai at Greenfield, due Friday" and it fills in the client, line items, dates and totals, then hands you a PDF with your logo on it.
+
+## The Problem
+
+The job is done, but the invoice is still a note on your phone. Invoicing tools ask for a lot of fields before they give you anything back, so the invoice waits, and so does the money.
+
+## How It Works
+
+1. **Describe the sale** — Write one sentence, or skip the AI and fill in the form by hand.
+2. **Check the details** — Everything lands in an editor beside a live A4 preview. Change it yourself or ask the AI to fix it.
+3. **Download and send** — Save it to your account and download a clean PDF, ready to email or WhatsApp.
+
+## Key Features
+
+### Quotes That Become Invoices
+
+One switch turns a quotation into an invoice, and the numbering follows along: QUO-0007 becomes INV-0007.
+
+### Any Currency
+
+Bill in USD, ZAR, ZiG, EUR or whatever you use, with tax as a percentage and discounts as an amount.
+
+### Paid, Unpaid, Draft
+
+Mark each document as it moves, and see what is outstanding and what you have collected at a glance.
+
+### Pay Once
+
+Three documents are free, then a single payment unlocks everything. Checkout runs through Polar, with EcoCash for customers in Zimbabwe.
+
+## Stack
+
+TanStack Start and React 19 on Cloudflare Workers, with D1 for data and R2 for private logo storage. Sign-in uses better-auth with Google, the AI drafting runs on Groq, and zod validates input on the server.
+
+Try it at [invoicey.xyz](https://invoicey.xyz).

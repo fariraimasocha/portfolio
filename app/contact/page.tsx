@@ -1,7 +1,13 @@
 import ContactForm from '@/components/contact-form'
 import { SectionTitle } from '@/components/rows'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = { title: 'Contact' }
+export const metadata = pageMetadata({
+  title: 'Contact',
+  description:
+    'Get in touch with Farirai Masocha, a software engineer open to remote work on AI products and web apps.',
+  path: '/contact'
+})
 
 export default function Contact() {
   return (
