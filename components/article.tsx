@@ -2,7 +2,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import MDXContent from '@/components/mdx-content'
-import { Label, pill } from '@/components/rows'
 import { articleGraph, JsonLd } from '@/lib/seo'
 import { formatDate, splitHeading } from '@/lib/utils'
 
@@ -33,32 +32,31 @@ export default function Article({
   next?: { href: string; title?: string }
 }) {
   return (
-    <article className='mx-auto max-w-3xl px-[clamp(1.25rem,4vw,3rem)] pb-24 pt-28'>
+    <article className='column pb-24 pt-14'>
       <JsonLd
         graph={articleGraph({ kind, slug, title: title ?? slug, summary, image, publishedAt, url, repo })}
       />
       <header>
-        <Label>{kind}</Label>
-        <h1 className='mt-3 text-balance text-[clamp(2.25rem,1.4rem+3vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.025em]'>
-          {title}
+        <h1 className='title'>
+          <strong>{title}</strong>
         </h1>
         {summary && (
-          <p className='mt-5 max-w-2xl text-pretty text-xl text-muted-foreground'>{summary}</p>
+          <p className='mt-4 text-pretty text-secondary-foreground'>{summary}</p>
         )}
-        <p className='mt-6 font-mono text-xs uppercase tracking-wider text-muted-foreground tabular-nums'>
+        <p className='mt-4 text-base tabular-nums text-muted-foreground'>
           {author}
           {author && publishedAt && ' / '}
           {publishedAt && <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>}
         </p>
         {(url || repo) && (
-          <div className='mt-8 flex flex-wrap gap-2'>
+          <div className='mt-8 flex flex-wrap gap-2.5'>
             {url && (
-              <a href={url} target='_blank' rel='noopener' className={pill}>
+              <a href={url} target='_blank' rel='noopener' className='btn btn-primary'>
                 Visit site <span aria-hidden='true'>↗</span>
               </a>
             )}
             {repo && (
-              <a href={repo} target='_blank' rel='noopener' className={pill}>
+              <a href={repo} target='_blank' rel='noopener' className='btn'>
                 Source <span aria-hidden='true'>↗</span>
               </a>
             )}
@@ -67,44 +65,43 @@ export default function Article({
       </header>
 
       {image && (
-        <div className='relative mt-10 aspect-video w-full overflow-hidden rounded-md border border-foreground/15 bg-card'>
+        <div className='shot mt-12 aspect-video'>
           <Image
             src={image}
             alt={title || ''}
             fill
             priority
-            sizes='(min-width: 768px) 768px, 100vw'
-            className={kind === 'project' ? 'object-contain object-top' : 'object-cover'}
+            sizes='(min-width: 692px) 644px, 100vw'
+            className='object-cover object-top'
           />
         </div>
       )}
 
-      <div className='hairline mt-12' aria-hidden='true' />
       <div className='prose prose-lg mt-12 max-w-none'>
         <MDXContent source={splitHeading(content).body} />
       </div>
 
       {/* No dead end: every page hands you somewhere to go next */}
-      <footer className='hairline mt-20 pt-10'>
+      <footer className='hairline mt-14 pt-8'>
         {next && (
           <Link href={next.href} className='group block'>
-            <Label>next {kind}</Label>
-            <span className='mt-3 flex items-baseline justify-between gap-6 text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] font-semibold leading-tight tracking-tight'>
+            <span className='text-base text-muted-foreground'>Next {kind}</span>
+            <span className='mt-1 flex items-baseline justify-between gap-6 text-2xl font-medium leading-tight tracking-[-0.025em]'>
               {next.title}
               <span
                 aria-hidden='true'
-                className='font-mono text-2xl text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-1 group-hover:text-[hsl(var(--ink-accent))]'
+                className='text-muted-foreground transition-[transform,color] duration-200 group-hover:translate-x-1 group-hover:text-[hsl(var(--ink-accent))]'
               >
                 →
               </span>
             </span>
           </Link>
         )}
-        <div className='mt-10 flex flex-wrap gap-2'>
-          <Link href={kind === 'project' ? '/projects' : '/posts'} className={pill}>
+        <div className='mt-8 flex flex-wrap gap-2.5'>
+          <Link href={kind === 'project' ? '/projects' : '/posts'} className='btn'>
             {kind === 'project' ? 'All projects' : 'All posts'}
           </Link>
-          <Link href='/contact' className={pill}>
+          <Link href='/contact' className='btn'>
             Say hi
           </Link>
         </div>

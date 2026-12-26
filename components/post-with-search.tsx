@@ -13,30 +13,26 @@ export default function PostsWithSearch({ posts }: { posts: PostMetadata[] }) {
 
   return (
     <div>
-      {/* Terminal-prompt search */}
-      <label className='mt-10 flex max-w-md items-center gap-3 border-b border-foreground/30 pb-2 font-mono text-sm transition-colors focus-within:border-[hsl(var(--ink-accent))]'>
-        <span className='shrink-0 whitespace-nowrap text-[hsl(var(--ink-accent))]'>$ grep</span>
-        <input
-          type='search'
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-          placeholder='search posts…'
-          aria-label='Search posts'
-          className='w-full bg-transparent outline-none placeholder:text-muted-foreground'
-        />
-      </label>
+      <input
+        type='search'
+        value={query}
+        onChange={e => setQuery(e.target.value)}
+        placeholder='Search posts'
+        aria-label='Search posts'
+        className='mb-4 mt-14 w-full border-b bg-transparent pb-3 outline-none transition-colors placeholder:text-muted-foreground focus:border-[hsl(var(--ink-accent))]'
+      />
 
       {filtered.length > 0 ? (
         <PostRows as='h2' posts={filtered} />
       ) : (
-        <p className='mt-10 font-mono text-sm text-muted-foreground'>
-          no matches for &ldquo;{query}&rdquo;.{' '}
+        <p className='text-muted-foreground'>
+          No posts match &ldquo;{query}&rdquo;.{' '}
           <button
             type='button'
             onClick={() => setQuery('')}
-            className='text-foreground underline decoration-[hsl(var(--ink-accent))] underline-offset-4 hover:no-underline'
+            className='text-link'
           >
-            clear search
+            Clear search
           </button>
         </p>
       )}

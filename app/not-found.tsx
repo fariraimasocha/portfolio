@@ -1,26 +1,23 @@
 import Link from 'next/link'
 
-import { pill, SectionTitle } from '@/components/rows'
+import { PageTitle } from '@/components/rows'
 
 export const metadata = { title: 'Page not found | Farirai Masocha' }
 
 export default function NotFound() {
   return (
-    <section className='mx-auto flex min-h-[70svh] max-w-3xl flex-col justify-center px-[clamp(1.25rem,4vw,3rem)] py-28'>
-      <SectionTitle as='h1' index='404'>
-        Nothing lives here.
-      </SectionTitle>
-      <p className='mt-5 max-w-xl text-pretty text-xl text-muted-foreground'>
-        The link may be old, or the project may have moved. Here&rsquo;s where everything is now.
-      </p>
-      <div className='mt-8 flex flex-wrap gap-2'>
-        <Link href='/' className={pill}>
+    <section className='column pb-24 pt-14'>
+      <PageTitle lead='Nothing lives here.'>
+        The link may be old, or the project may have moved.
+      </PageTitle>
+      <div className='mt-10 flex flex-wrap gap-2.5'>
+        <Link href='/' className='btn btn-primary'>
           Home
         </Link>
-        <Link href='/projects' className={pill}>
+        <Link href='/projects' className='btn'>
           Projects
         </Link>
-        <Link href='/posts' className={pill}>
+        <Link href='/posts' className='btn'>
           Writing
         </Link>
       </div>

@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
 
-import { Button } from '@/components/ui/button'
 import { MoonIcon, SunIcon } from '@radix-ui/react-icons'
 
 export default function ThemeToggle() {
@@ -13,10 +12,6 @@ export default function ThemeToggle() {
     useEffect(() => {
         setMounted(true)
     }, [])
-
-    if (!mounted) {
-        return null
-    }
 
     // The new theme grows out of the click point as a circle (View Transitions).
     // ponytail: browsers without startViewTransition just swap instantly.
@@ -52,20 +47,13 @@ export default function ThemeToggle() {
     }
 
     return (
-        <Button
-            data-trace-theme-toggle
-            size='sm'
-            variant='ghost'
-            onClick={toggle}
-            className='fixed right-4 top-4 z-50 text-muted-foreground transition-colors hover:text-foreground sm:right-6 sm:top-6'
-        >
-            {resolvedTheme === 'dark' ? (
+        <button type='button' data-trace-theme-toggle onClick={toggle} className='btn btn-icon'>
+            {mounted && resolvedTheme === 'dark' ? (
                 <SunIcon className='size-4' />
             ) : (
                 <MoonIcon className='size-4' />
             )}
-
             <span className='sr-only'>Toggle theme</span>
-        </Button>
+        </button>
     )
 }

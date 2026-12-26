@@ -8,7 +8,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 
 import { ContactFormSchema } from '@/lib/schemas'
 import { sendEmail } from '@/lib/actions'
-import { pill } from '@/components/rows'
 
 type Inputs = z.infer<typeof ContactFormSchema>
 
@@ -16,11 +15,11 @@ type Inputs = z.infer<typeof ContactFormSchema>
 const EMAIL = 'fariraimasocha@gmail.com'
 
 const field =
-  'w-full border-b border-foreground/30 bg-transparent py-3 text-lg outline-none transition-colors placeholder:text-muted-foreground focus:border-[hsl(var(--ink-accent))] aria-[invalid=true]:border-destructive'
+  'w-full border-b bg-transparent py-3 outline-none transition-colors placeholder:text-muted-foreground focus:border-[hsl(var(--ink-accent))] aria-[invalid=true]:border-destructive'
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null
-  return <p className='mt-2 font-mono text-xs text-destructive'>{message}</p>
+  return <p className='mt-2 text-base text-destructive'>{message}</p>
 }
 
 export default function ContactForm() {
@@ -52,16 +51,16 @@ export default function ContactForm() {
   if (sentTo) {
     return (
       <div role='status' className='hairline mt-12 pt-10'>
-        <p className='font-mono text-sm text-[hsl(var(--ink-accent))]'>✓ message sent</p>
-        <p className='mt-3 max-w-xl text-pretty text-xl'>
+        <p className='text-[hsl(var(--ink-accent))]'>✓ message sent</p>
+        <p className='mt-3 max-w-xl text-pretty'>
           Thanks. A confirmation is on its way to{' '}
           <span className='font-semibold'>{sentTo}</span>, and I&rsquo;ll reply there.
         </p>
         <div className='mt-8 flex flex-wrap gap-2'>
-          <Link href='/#work' className={pill}>
+          <Link href='/#work' className='btn'>
             Back to my work
           </Link>
-          <button type='button' onClick={() => setSentTo(null)} className={pill}>
+          <button type='button' onClick={() => setSentTo(null)} className='btn'>
             Send another
           </button>
         </div>
@@ -128,7 +127,7 @@ export default function ContactForm() {
         <button
           type='submit'
           disabled={isSubmitting}
-          className={`${pill} disabled:cursor-wait disabled:opacity-60`}
+          className={'btn btn-primary disabled:cursor-wait disabled:opacity-60'}
         >
           {isSubmitting ? 'Sending…' : failed ? 'Try again' : 'Send message'}{' '}
           <span aria-hidden='true'>→</span>
