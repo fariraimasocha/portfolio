@@ -42,7 +42,7 @@ export function pageMetadata({
   const images = [
     image
       ? { url: shareImage(image), alt: title }
-      : { url: '/og-image.jpg?v=6', width: 1200, height: 630, alt: `${SITE_NAME}, software engineer` }
+      : { url: '/og-image.jpg?v=7', width: 1200, height: 630, alt: `${SITE_NAME}, software engineer` }
   ]
   const shared = { title: fullTitle, description, images }
 
