@@ -6,6 +6,12 @@ export const HOME_TITLE = 'Farirai Masocha | Software Engineer Building AI Produ
 export const HOME_DESCRIPTION =
   'Farirai Masocha is a software engineer building AI products and developer tools, open to remote work. See shipped projects, code and writing.'
 
+export const SOCIALS = [
+  { href: 'https://github.com/fariraimasocha', label: 'GitHub' },
+  { href: 'https://x.com/fariraimasocha', label: 'X' },
+  { href: 'https://www.linkedin.com/in/fariraimasocha', label: 'LinkedIn' }
+] as const
+
 const PERSON_ID = `${SITE_URL}/#person`
 
 export const absolute = (path: string) => new URL(path, SITE_URL).toString()

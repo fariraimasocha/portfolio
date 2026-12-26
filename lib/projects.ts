@@ -4,8 +4,8 @@ import matter from 'gray-matter'
 
 const rootDirectory = path.join(process.cwd(), 'content', 'projects')
 
-// Shown first, in this order, on the homepage and /projects. The rest follow by date.
-export const FEATURED_SLUGS = [
+// Listed first, in this order. The rest follow by date.
+const FEATURED_SLUGS = [
     'a-linkgenie-website',
     'c-fitmycv',
     'b-payfari',
@@ -30,6 +30,8 @@ export type Project = {
 
 export type ProjectMetadata = {
     title?: string
+    // One line for lists; `summary` is the longer version for the page and search.
+    tagline?: string
     summary?: string
     image?: string
     author?: string

@@ -1,18 +1,17 @@
 import type { Metadata } from 'next'
-import { JetBrains_Mono, Schibsted_Grotesk, Space_Grotesk } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 
 import { SITE_URL } from '@/lib/seo'
 import { cn } from '@/lib/utils'
 
 import './globals.css'
 import Providers from '@/components/providers'
-import BackButton from '@/components/back-button'
-import ThemeToggle from '@/components/theme-toggle'
+import Footer from '@/components/footer'
+import Header from '@/components/header'
 import Cursor from '@/components/cursor'
 
-const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-sans' })
-const schibstedGrotesk = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-heading' })
-const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', preload: false })
 
 // Titles, canonicals and share cards are set per route with pageMetadata().
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL) }
@@ -35,17 +34,16 @@ export default function RootLayout({
       <body
         className={cn(
           'flex min-h-screen flex-col font-sans antialiased',
-          spaceGrotesk.variable,
-          schibstedGrotesk.variable,
-          jetbrainsMono.variable
+          geist.variable,
+          geistMono.variable
         )}
       >
         <Providers>
           <div className='scroll-progress' aria-hidden='true' />
-          <BackButton />
-          <ThemeToggle />
           <Cursor />
+          <Header />
           <main className='grow'>{children}</main>
+          <Footer />
         </Providers>
       </body>
     </html>

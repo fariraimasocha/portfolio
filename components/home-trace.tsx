@@ -79,11 +79,12 @@ export default function HomeTrace({ children }: { children: ReactNode }) {
       const viewportWidth = document.documentElement.clientWidth
       const toggleInset = window.innerWidth >= 640 ? 24 : 16
       const originX = (toggle ? toggle.left + toggle.width / 2 : viewportWidth - toggleInset - 20) - bounds.left
-      const originY = (toggle?.bottom ?? toggleInset + 32) - (bounds.top + window.scrollY)
+      const originY = (toggle ? toggle.bottom : toggleInset + 40 - window.scrollY) - bounds.top
       const portraitLeft = artwork.left - bounds.left
       const portraitTop = artwork.top - bounds.top
-      const workTop = work.getBoundingClientRect().top - bounds.top
-      const writingTop = writing ? writing.getBoundingClientRect().top - bounds.top : null
+      // Both sweeps run through the empty space above a section, clear of its heading.
+      const workTop = work.getBoundingClientRect().top - bounds.top - 56
+      const writingTop = writing ? writing.getBoundingClientRect().top - bounds.top - 42 : null
       const right = bounds.width - 9
       const left = 9
       const portraitX = portraitLeft + portraitStart.x
@@ -104,14 +105,21 @@ export default function HomeTrace({ children }: { children: ReactNode }) {
 
       function segment(instructions: string, endX: number, endY: number, scroll: number) {
         measure.setAttribute('d', `M ${x} ${y} ${instructions}`)
-        length += measure.getTotalLength()
+        const drawn = measure.getTotalLength()
+        length += drawn
         commands += ` ${instructions}`
         x = endX
         y = endY
-        stops.push({ scroll: Math.max(scroll, stops[stops.length - 1].scroll + 1), distance: length })
+        // At least 1px of scroll per 6px of line, so a short page never makes it jump.
+        const earliest = stops[stops.length - 1].scroll + Math.max(1, drawn / 6)
+        stops.push({ scroll: Math.max(scroll, earliest), distance: length })
       }
 
-      const outer = Math.min(viewportWidth - bounds.left - 7, Math.max(originX + 32, right))
+      // Come in from the right of the portrait, also when it sits outside the column.
+      const outer = Math.min(
+        viewportWidth - bounds.left - 7,
+        Math.max(originX + 32, right, portraitLeft + artwork.width + 14)
+      )
       const entryScroll = Math.max(48, portraitY - lead)
       const portraitScroll = Math.max(entryScroll + 145, exitY - lead + 30)
       segment(
@@ -122,7 +130,7 @@ export default function HomeTrace({ children }: { children: ReactNode }) {
       segment(portraitStroke(portraitLeft, portraitTop), exitX, exitY, portraitScroll)
       portraitDistance = length
 
-      const bend = Math.min(right, exitX + 65)
+      const bend = Math.min(Math.max(right, exitX), exitX + 65)
       segment(
         `C ${bend} ${exitY + 54} ${bend} ${workTop + 24} ${bounds.width * 0.65} ${workTop + 19}
          S ${left} ${workTop + 7} ${left} ${workTop + 57}`,
@@ -185,6 +193,13 @@ export default function HomeTrace({ children }: { children: ReactNode }) {
         signatureX + 65, endY - 8, maxScroll
       )
 
+      // The line has to finish by the bottom of the page, however tall the window is.
+      const last = stops[stops.length - 1].scroll
+      if (maxScroll <= 0) stops = [{ scroll: -1, distance: length }]
+      else if (last > maxScroll) {
+        stops = stops.map(stop => ({ ...stop, scroll: (stop.scroll * maxScroll) / last }))
+      }
+
       dot?.setAttribute('cx', String(signatureX + 48))
       dot?.setAttribute('cy', String(endY - 28))
       cursor?.setAttribute('transform', `translate(${signatureX + 74} ${endY + 1})`)
@@ -224,7 +239,7 @@ export default function HomeTrace({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <div ref={page} className='relative mx-auto max-w-5xl px-[clamp(1.25rem,4vw,3rem)] text-lg leading-normal'>
+    <div ref={page} className='column relative'>
       <svg
         aria-hidden='true'
         className='pointer-events-none absolute inset-0 h-full w-full overflow-visible text-[hsl(var(--ink-accent))] motion-reduce:hidden'

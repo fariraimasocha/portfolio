@@ -1,13 +1,15 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import DeveloperPortrait from '@/components/developer-portrait'
-
 import HomeTrace from '@/components/home-trace'
-
-import { HOME_DESCRIPTION, HOME_TITLE, homeGraph, JsonLd, pageMetadata } from '@/lib/seo'
-import { FEATURED_SLUGS, getProjects } from '@/lib/projects'
+import { SimpleIconsGithub } from '@/components/icons/simple-icons/github'
+import { SimpleIconsLinkedin } from '@/components/icons/simple-icons/linkedin'
+import { SimpleIconsX } from '@/components/icons/simple-icons/x'
+import { PageTitle, PostRows, ProjectCards, ProjectRows, RoleRows, SectionHeading } from '@/components/rows'
 import { getPosts } from '@/lib/posts'
-import { pill, PostRows, ProjectRows, SectionTitle } from '@/components/rows'
+import { getProjects } from '@/lib/projects'
+import { HOME_DESCRIPTION, HOME_TITLE, homeGraph, JsonLd, pageMetadata, SOCIALS } from '@/lib/seo'
 
 export const metadata = pageMetadata({
   title: HOME_TITLE,
@@ -15,101 +17,117 @@ export const metadata = pageMetadata({
   path: '/'
 })
 
-const SOCIALS = [
-  { href: 'https://github.com/fariraimasocha', label: 'GitHub' },
-  { href: 'https://x.com/fariraimasocha', label: 'X' },
-  { href: 'https://www.linkedin.com/in/fariraimasocha', label: 'LinkedIn' }
+const SOCIAL_ICONS = { GitHub: SimpleIconsGithub, X: SimpleIconsX, LinkedIn: SimpleIconsLinkedin }
+
+// From public/resume/FariraiMasocha.pdf
+const ROLES = [
+  { company: 'Tirelo Capital', role: 'Laravel Developer', years: '2024' },
+  { company: 'Decentralized Trade Association', role: 'Blockchain Developer', years: '2024' },
+  { company: 'Yirifi.ai', role: 'Software Developer', years: '2023' }
+]
+
+const STACK = [
+  { name: 'Next.js', icon: 'nextjs' },
+  { name: 'React', icon: 'react' },
+  { name: 'TypeScript', icon: 'typescript' },
+  { name: 'Tailwind', icon: 'tailwindcss' },
+  { name: 'Cloudflare', icon: 'cloudflare' },
+  { name: 'Python', icon: 'python' }
 ]
 
 export default async function Home() {
-  const [allProjects, allPosts] = await Promise.all([getProjects(), getPosts()])
-  const posts = allPosts.slice(0, 4)
-  const featured = allProjects.slice(0, FEATURED_SLUGS.length)
+  const [projects, posts] = await Promise.all([getProjects(), getPosts()])
 
   return (
     <HomeTrace>
       <JsonLd graph={homeGraph(SOCIALS.map(s => s.href))} />
-      {/* ----------------------------------------------------------- hello */}
-      <section className='grid min-h-[min(80svh,42rem)] items-center gap-10 pb-10 pt-28 md:grid-cols-[1.2fr_1fr]'>
-        <div className='[container-type:inline-size]'>
-          <h1 className='text-[2.75rem] font-medium leading-[1.02] tracking-[-0.03em] md:text-[min(3.75rem,12.4cqw)]'>
-            Hi, I&rsquo;m Fari.
-          </h1>
-          <p className='mt-6 max-w-xl text-pretty text-xl text-muted-foreground'>
-            Farirai Masocha in full. I&rsquo;m a software engineer who likes the part where an
-            idea stops being a document and starts being something you can click. I build{' '}
-            <span className='text-foreground'>small, sharp products</span>: AI tooling and
-            developer utilities that solve one problem properly.
-          </p>
-          <p className='mt-4 inline-flex items-center gap-2 font-mono text-sm text-muted-foreground'>
-            <span className='relative flex size-2'>
-              <span className='absolute inline-flex size-full animate-ping rounded-full bg-[hsl(var(--ink-accent))] opacity-60' />
-              <span className='relative inline-flex size-2 rounded-full bg-[hsl(var(--ink-accent))]' />
-            </span>
-            open to remote work
-          </p>
-          <div className='mt-8 flex flex-wrap gap-2'>
-            <Link href='#work' className={pill}>
-              My work
-            </Link>
-            <Link href='/contact' className={pill}>
+
+      <section className='relative pt-14'>
+        <PageTitle lead='Hi, I’m Fari.'>
+          A software engineer who builds small, sharp products.
+        </PageTitle>
+        <p className='mt-12 text-pretty text-secondary-foreground'>
+          Farirai Masocha in full. I build AI tools and developer utilities that solve one problem
+          properly, like{' '}
+          <Link href='/projects/a-linkgenie-website' className='text-link'>
+            Linkgenie
+          </Link>{' '}
+          for writing on LinkedIn and{' '}
+          <Link href='/projects/c-fitmycv' className='text-link'>
+            FitMyCV
+          </Link>{' '}
+          for landing interviews.
+        </p>
+        <ul className='mt-8 flex flex-wrap gap-1.5 sm:gap-2.5'>
+          <li>
+            <Link href='/contact' className='btn btn-primary'>
               Say hi
             </Link>
-          </div>
-        </div>
-        <DeveloperPortrait />
-      </section>
-
-      {/* ------------------------------------------------------------ work */}
-      <section id='work' className='scroll-mt-12 py-20'>
-        <SectionTitle index='01 work'>Some things I made</SectionTitle>
-        <ProjectRows projects={featured} />
-        <p className='mt-6 font-mono text-sm text-muted-foreground'>
-          + {Math.max(allProjects.length - featured.length, 0)} more.{' '}
-          <Link
-            href='/projects'
-            className='text-foreground underline decoration-[hsl(var(--ink-accent))] underline-offset-4 hover:no-underline'
-          >
-            ls ./projects &rarr;
-          </Link>
-        </p>
-      </section>
-
-      {/* --------------------------------------------------------- writing */}
-      {posts.length > 0 && (
-        <section id='writing' className='scroll-mt-12 py-20'>
-          <SectionTitle index='02 writing'>Things I wrote</SectionTitle>
-          <PostRows posts={posts} />
-          <p className='mt-6 font-mono text-sm text-muted-foreground'>
-            + {Math.max(allPosts.length - posts.length, 0)} more.{' '}
-            <Link
-              href='/posts'
-              className='text-foreground underline decoration-[hsl(var(--ink-accent))] underline-offset-4 hover:no-underline'
-            >
-              ls ./posts &rarr;
-            </Link>
-          </p>
-        </section>
-      )}
-
-      {/* ---------------------------------------------------------- say hi */}
-      <section className='hairline pb-36 pt-24 text-center motion-reduce:pb-24'>
-        <div className='flex justify-center'>
-          <SectionTitle index='03 contact'>Say hi</SectionTitle>
-        </div>
-        <ul className='mt-8 flex flex-wrap justify-center gap-2'>
-          {SOCIALS.map(s => (
-            <li key={s.href}>
-              <a href={s.href} target='_blank' rel='noreferrer noopener' className={pill}>
-                {s.label} <span aria-hidden='true'>↗</span>
-              </a>
-            </li>
-          ))}
+          </li>
           <li>
-            <Link href='/contact' className={pill}>
-              Email
+            <Link href='/projects' className='btn'>
+              My work
             </Link>
           </li>
+          {SOCIALS.map(({ href, label }) => {
+            const Icon = SOCIAL_ICONS[label]
+            return (
+              <li key={href}>
+                <a href={href} target='_blank' rel='noopener' aria-label={label} className='btn btn-icon'>
+                  <Icon aria-hidden='true' className='size-4' />
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+        {/* Beside the column when there is room for it, below the intro when not. */}
+        <div className='mt-14 xl:absolute xl:left-[calc(100%+1.5rem)] xl:top-10 xl:mt-0'>
+          <DeveloperPortrait />
+        </div>
+      </section>
+
+      <section id='work' className='mt-24'>
+        <SectionHeading>Work</SectionHeading>
+        <ProjectCards projects={projects.slice(0, 3)} lead />
+      </section>
+
+      <section className='mt-24'>
+        <SectionHeading ruled more={{ href: '/projects', label: `All ${projects.length}` }}>
+          Side Projects
+        </SectionHeading>
+        <ProjectRows projects={projects.slice(3, 8)} />
+      </section>
+
+      <section className='mt-24'>
+        <SectionHeading ruled>Experience</SectionHeading>
+        <RoleRows roles={ROLES} />
+      </section>
+
+      <section id='writing' className='mt-24'>
+        <SectionHeading ruled more={{ href: '/posts', label: `All ${posts.length}` }}>
+          Writing
+        </SectionHeading>
+        <PostRows posts={posts.slice(0, 3)} />
+      </section>
+
+      {/* The space underneath is where the line signs off. */}
+      <section className='mt-24 pb-40 motion-reduce:pb-24'>
+        <SectionHeading>Tech Stack</SectionHeading>
+        {/* 1px gaps over a border-coloured backing draw the inner grid lines. */}
+        <ul className='rise grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-3'>
+          {STACK.map(({ name, icon }) => (
+            <li key={name} className='flex h-[7.5rem] flex-col justify-between bg-background p-4 font-medium'>
+              <Image
+                src={`/icons/brands/${icon}.svg`}
+                alt=''
+                width={28}
+                height={28}
+                unoptimized
+                className='size-7 object-contain object-left opacity-80 brightness-50 grayscale dark:invert'
+              />
+              {name}
+            </li>
+          ))}
         </ul>
       </section>
     </HomeTrace>

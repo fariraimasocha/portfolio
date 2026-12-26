@@ -3,102 +3,115 @@ import Link from 'next/link'
 
 import type { ProjectMetadata } from '@/lib/projects'
 import type { PostMetadata } from '@/lib/posts'
-import { formatDate } from '@/lib/utils'
+import { cn } from '@/lib/utils'
 
-// Shared building blocks for the hairline look: home, /projects, /posts.
+// Shared building blocks: page titles, section headings, project cards, list rows.
 
-export const pill =
-  'inline-flex items-center gap-1.5 rounded-full border border-foreground/80 px-5 py-2 font-mono text-sm uppercase tracking-wider transition-colors duration-150 hover:border-[hsl(var(--ink-accent))] hover:bg-accent hover:text-accent-foreground focus-visible:border-[hsl(var(--ink-accent))] focus-visible:bg-accent focus-visible:text-accent-foreground focus-visible:outline-none'
-
-const row =
-  'group grid grid-cols-[1fr_auto] items-baseline gap-x-6 px-1 py-4 transition-colors duration-150 hover:bg-accent/50 sm:grid-cols-[minmax(10rem,16rem)_1fr_auto]'
-
-export function Label({ children }: { children: React.ReactNode }) {
+// Two-tone headline: the lead in full ink, the rest a step lighter.
+export function PageTitle({ lead, children }: { lead: string; children?: React.ReactNode }) {
   return (
-    <span className='font-mono text-xs uppercase tracking-widest text-[hsl(var(--ink-accent))]'>
-      {'// '}
-      {children}
-    </span>
+    <h1 className='title'>
+      <strong>{lead}</strong> {children}
+    </h1>
   )
 }
 
-export function SectionTitle({
-  index,
-  as: Tag = 'h2',
-  children
+export function SectionHeading({
+  children,
+  more,
+  ruled = false
 }: {
-  index: string
-  as?: 'h1' | 'h2'
   children: React.ReactNode
+  more?: { href: string; label: string }
+  ruled?: boolean
 }) {
   return (
-    <div>
-      <Label>{index}</Label>
-      <Tag
-        className={
-          Tag === 'h1'
-            ? 'mt-3 text-balance text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.025em]'
-            : 'mt-2 text-balance text-[clamp(1.5rem,1.1rem+1.9vw,2.25rem)] font-medium leading-tight tracking-[-0.02em]'
-        }
-      >
-        {children}
-      </Tag>
+    <div
+      className={cn(
+        'flex items-baseline justify-between text-base text-muted-foreground',
+        ruled ? 'hairline-end relative mb-3 pb-2.5' : 'mb-3'
+      )}
+    >
+      <h2>{children}</h2>
+      {more && (
+        <Link href={more.href} className='transition-colors hover:text-foreground'>
+          {more.label}
+        </Link>
+      )}
     </div>
   )
 }
 
-function Arrow({ char }: { char: string }) {
+type Heading = 'h2' | 'h3'
+
+// home-trace.tsx draws its line down the left edge and loops [data-project-title],
+// so nothing may sit to the left of that title.
+export function ProjectCards({
+  projects,
+  lead = false,
+  as: Title = 'h3'
+}: {
+  projects: ProjectMetadata[]
+  lead?: boolean
+  as?: Heading
+}) {
   return (
-    <span
-      aria-hidden='true'
-      className='font-mono text-xl leading-none text-muted-foreground transition-[transform,color] duration-200 group-hover:-translate-y-[3px] group-hover:translate-x-[3px] group-hover:text-[hsl(var(--ink-accent))]'
-    >
-      {char}
-    </span>
+    <ul className='grid gap-x-4 gap-y-8 sm:grid-cols-2'>
+      {projects.map((project, i) => {
+        const wide = lead && i === 0
+        return (
+          <li key={project.slug} data-project-slug={project.slug} className={wide ? 'sm:col-span-2' : undefined}>
+            <Link href={`/projects/${project.slug}`} className='rise group block rounded-xl'>
+              {project.image && (
+                <div className='shot aspect-video'>
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    fill
+                    priority={i === 0}
+                    sizes={wide ? '(min-width: 692px) 644px, 92vw' : '(min-width: 640px) 314px, 92vw'}
+                    className='object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]'
+                  />
+                </div>
+              )}
+              <div className={cn('mt-3', wide && 'sm:flex sm:items-baseline sm:gap-2')}>
+                <Title data-project-title className='w-fit font-medium'>
+                  {project.title}
+                </Title>
+                <p className={cn('text-pretty leading-snug text-muted-foreground', wide ? 'mt-1.5 sm:mt-0' : 'mt-1.5')}>
+                  {project.tagline ?? project.summary}
+                </p>
+              </div>
+            </Link>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
-type RowHeading = { as?: 'h2' | 'h3' }
+const row = 'rise group flex items-baseline justify-between gap-6 py-2'
 
-// The screenshot stays on the right: home-trace.tsx runs its line down the left
-// edge and loops [data-project-title], so nothing may sit between the two.
-export function ProjectRows({
-  projects,
-  as: Heading = 'h3'
-}: { projects: ProjectMetadata[] } & RowHeading) {
+function Year({ children }: { children: React.ReactNode }) {
+  return <span className='shrink-0 tabular-nums text-muted-foreground'>{children}</span>
+}
+
+const yearOf = (date?: string) => (date ? new Date(date).getUTCFullYear() : '')
+
+const hoverTitle =
+  'inline font-medium underline decoration-transparent decoration-1 underline-offset-4 transition-colors group-hover:decoration-[hsl(var(--ink-accent))]'
+
+export function ProjectRows({ projects }: { projects: ProjectMetadata[] }) {
   return (
-    <ul className='hairline-end relative mt-10'>
+    <ul>
       {projects.map(project => (
-        <li key={project.slug} data-project-slug={project.slug} className='hairline'>
-          <Link
-            href={`/projects/${project.slug}`}
-            className='group grid grid-cols-[1fr_auto] gap-x-6 px-1 py-6 transition-colors duration-150 hover:bg-accent/50 sm:grid-cols-[1fr_minmax(13rem,20rem)_auto] sm:gap-x-8 sm:py-8'
-          >
-            <div>
-              <Heading
-                data-project-title
-                className='w-fit text-[clamp(1.35rem,1.1rem+1vw,1.75rem)] font-medium leading-tight tracking-[-0.02em]'
-              >
-                {project.title}
-              </Heading>
-              <p className='mt-3 max-w-md text-pretty text-base leading-relaxed text-muted-foreground'>
-                {project.summary}
-              </p>
-            </div>
-            {project.image && (
-              <div className='relative col-span-2 row-start-2 mt-5 aspect-video overflow-hidden rounded-md border border-foreground/15 bg-card transition-colors duration-200 group-hover:border-[hsl(var(--ink-accent))] sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mt-0'>
-                <Image
-                  src={project.image}
-                  alt={`${project.title} screenshot`}
-                  fill
-                  sizes='(min-width: 640px) 320px, 92vw'
-                  className='object-cover object-top'
-                />
-              </div>
-            )}
-            <span className='col-start-2 row-start-1 sm:col-start-3'>
-              <Arrow char='↗' />
+        <li key={project.slug}>
+          <Link href={`/projects/${project.slug}`} className={row}>
+            <span className='leading-snug'>
+              <h3 className={hoverTitle}>{project.title}</h3>{' '}
+              <span className='text-muted-foreground sm:ml-1'>{project.tagline ?? project.summary}</span>
             </span>
+            <Year>{yearOf(project.publishedAt)}</Year>
           </Link>
         </li>
       ))}
@@ -106,25 +119,33 @@ export function ProjectRows({
   )
 }
 
-export function PostRows({
-  posts,
-  as: Heading = 'h3'
-}: { posts: PostMetadata[] } & RowHeading) {
+export function PostRows({ posts, as: Title = 'h3' }: { posts: PostMetadata[]; as?: Heading }) {
   return (
-    <ul className='hairline-end relative mt-10'>
+    <ul>
       {posts.map(post => (
-        <li key={post.slug} className='hairline'>
+        <li key={post.slug}>
           <Link href={`/posts/${post.slug}`} className={row}>
-            <span className='font-mono text-xs uppercase tracking-wider text-muted-foreground tabular-nums sm:pt-1'>
-              {post.publishedAt ? formatDate(post.publishedAt) : ''}
+            <span className='leading-snug'>
+              <Title className={hoverTitle}>{post.title}</Title>
             </span>
-            <Heading className='col-start-1 row-start-2 text-lg font-medium leading-snug tracking-[-0.01em] sm:col-start-auto sm:row-start-auto'>
-              {post.title}
-            </Heading>
-            <span className='col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto'>
-              <Arrow char='→' />
-            </span>
+            <Year>{yearOf(post.publishedAt)}</Year>
           </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function RoleRows({ roles }: { roles: { company: string; role: string; years: string }[] }) {
+  return (
+    <ul>
+      {roles.map(({ company, role, years }) => (
+        <li key={company} className='rise flex items-baseline justify-between gap-6 py-2'>
+          <span className='leading-snug'>
+            <span className='font-medium'>{company}</span>{' '}
+            <span className='text-muted-foreground sm:ml-1'>{role}</span>
+          </span>
+          <Year>{years}</Year>
         </li>
       ))}
     </ul>

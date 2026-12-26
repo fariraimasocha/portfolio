@@ -2,52 +2,43 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+
 import ThemeToggle from '@/components/theme-toggle'
+import { cn } from '@/lib/utils'
+
+const NAV = [
+  { href: '/', label: 'Work', match: (path: string) => path === '/' || path.startsWith('/projects') },
+  { href: '/posts', label: 'Writing', match: (path: string) => path.startsWith('/posts') }
+]
 
 export default function Header() {
-    const pathname = usePathname()
-    if (pathname === '/') return null
+  const pathname = usePathname()
 
-    return (
-        <header className='fixed inset-x-0 top-0 z-50 bg-background/75 py-6 backdrop-blur-sm'>
-            <nav className='container flex max-w-3xl items-center justify-between'>
-                <div>
-                    <Link href='/' className='font-sans text-2xl font-bold'>
-                        FM
-                    </Link>
-                </div>
-
-                <ul className='flex items-center gap-2 text-sm font-light text-muted-foreground sm:gap-4'>
-                    <li>
-                        <Link
-                            href='/posts'
-                            className='inline-flex h-10 items-center rounded-md px-3 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
-                        >
-                            Posts
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            href='/projects'
-                            className='inline-flex h-10 items-center rounded-md px-3 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
-                        >
-                            Projects
-                        </Link>
-                    </li>
-                    <li>
-                        <Link
-                            href='/contact'
-                            className='inline-flex h-10 items-center rounded-md px-3 transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring'
-                        >
-                            Contact
-                        </Link>
-                    </li>
-                </ul>
-
-                <div>
-                    <ThemeToggle />
-                </div>
-            </nav>
-        </header>
-    )
+  return (
+    <header className='column flex items-center justify-between pt-6'>
+      <div className='flex items-center'>
+        <Link href='/' aria-label='FM, Farirai Masocha, home' className='btn btn-primary btn-icon mr-3 text-sm'>
+          FM
+        </Link>
+        <nav aria-label='Main' className='flex items-center text-base'>
+          {NAV.map(({ href, label, match }, i) => (
+            <span key={href} className='flex items-center'>
+              {i > 0 && <span aria-hidden='true' className='text-muted-foreground'>/</span>}
+              <Link
+                href={href}
+                aria-current={match(pathname) ? 'page' : undefined}
+                className={cn(
+                  'flex h-10 items-center rounded-lg px-2 font-medium transition-colors hover:text-foreground',
+                  match(pathname) ? 'text-foreground' : 'text-muted-foreground'
+                )}
+              >
+                {label}
+              </Link>
+            </span>
+          ))}
+        </nav>
+      </div>
+      <ThemeToggle />
+    </header>
+  )
 }
