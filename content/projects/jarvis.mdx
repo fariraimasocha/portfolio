@@ -1,0 +1,49 @@
+---
+title: Jarvis
+tagline: Private, offline dictation for Apple silicon Macs
+summary: Tap a key, talk, and the text appears wherever your cursor is. Whisper runs on your Mac's GPU, so there is no account, no cloud, and your audio never leaves the machine.
+image: /images/projects/jarvis.png
+author: 'Farirai Masocha'
+publishedAt: '2026-12-29'
+repo: https://github.com/fariraimasocha/jarvis
+---
+
+# Jarvis: Dictation That Never Leaves Your Mac
+
+[Jarvis](https://github.com/fariraimasocha/jarvis) is a dictation app for Apple silicon Macs. Click into any text field, tap right ⌥, talk, and tap again. The text is pasted where your cursor is.
+
+## The Problem
+
+Typing is slower than talking, but most dictation tools send your voice to a server, need an account, or only work in their own window. I wanted something that works in every app, including editors, browsers, chat apps and the terminal, and keeps everything on my machine.
+
+## How It Works
+
+1. **Press the key.** Tap to start and stop, or hold while you talk. Esc cancels.
+2. **Record.** A small floating pill shows that it is listening. It never takes focus, so your cursor stays put.
+3. **Transcribe.** Whisper large-v3-turbo runs on the GPU through whisper.cpp. Silero VAD trims the silence first.
+4. **Fix.** Your personal dictionary replaces the words Jarvis keeps getting wrong.
+5. **Paste.** The text lands in whatever app is in front.
+
+## Key Features
+
+### Fully On-Device
+
+After a one-time model download (checked against its SHA-256), Jarvis works offline. No analytics, no telemetry, no server.
+
+### Works In Any App
+
+It pastes at the cursor, so it works anywhere you can type.
+
+### History and Stats
+
+Every dictation is saved locally. The home screen shows your weekly word count, your speaking speed, and how much time you saved over typing.
+
+### Small Touches
+
+You can pick the key (right Option, left Option or right Command), turn on start and stop sounds, and have it open at login. It also works around the macOS "Hey Siri" mic mute, which would otherwise record only silence.
+
+## Stack
+
+Swift 6 and SwiftUI as a plain Swift package with no Xcode project, whisper.cpp, Whisper large-v3-turbo, and Silero VAD.
+
+Jarvis is open source under the MIT license. The code is at [github.com/fariraimasocha/jarvis](https://github.com/fariraimasocha/jarvis).
