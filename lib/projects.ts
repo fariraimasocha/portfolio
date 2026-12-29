@@ -10,6 +10,7 @@ const FEATURED_SLUGS = [
     'c-fitmycv',
     'b-payfari',
     'gifdrop',
+    'jarvis',
     'invoicey',
     'analytika',
     'utashi',
